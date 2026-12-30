@@ -4,20 +4,29 @@ Small browser apps for use around the house.
 
 **Live site: https://rubensworks.github.io/home-apps/**
 
-## Apps
+## Tools
 
 | App | Description |
 | --- | --- |
 | [Voice Repeater](https://rubensworks.github.io/home-apps/voice-repeater/) | Record a short spoken message and replay it with a fixed pause between plays until you press stop. |
 | [Soundboard](https://rubensworks.github.io/home-apps/soundboard/) | Record sounds, give each a voice effect (such as a high-pitched Smurf voice), and play them with one tap. Sounds are saved in the browser. |
-| [Animal Memory](https://rubensworks.github.io/home-apps/animal-memory/) | A memory game with animal cards: a matching pair plays the animal's sound, a wrong pair plays a fart. Four board sizes. |
+
+## Games
+
+Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**.
+
+| Game | Description |
+| --- | --- |
+| [Animal Memory](https://rubensworks.github.io/home-apps/games/animal-memory/) | A memory game with animal cards: a matching pair plays the animal's sound, a wrong pair plays a fart. Real recorded sounds or the original synthesized ones. |
+
+The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
 
 ## Adding an app
 
 Each app is a folder of static files under `apps/`, with no build step. To add one:
 
-1. Create `apps/<app-name>/index.html` (plus any scripts and styles next to it).
-2. Link it from `apps/index.html` and from the table above.
+1. Create `apps/<app-name>/index.html` (plus any scripts and styles next to it), or `apps/games/<game-name>/` for a game.
+2. Link it from `apps/index.html` (or `apps/games/index.html` for a game) and from the tables above.
 
 ## Deployment
 

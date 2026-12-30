@@ -127,6 +127,18 @@ h1 {
   color: var(--grass-dark);
 }
 
+.voices {
+  margin-right: auto;
+}
+
+.voices button {
+  padding-inline: 0.75rem;
+}
+
+.credits a {
+  color: inherit;
+}
+
 .stats {
   display: flex;
   gap: 1rem;

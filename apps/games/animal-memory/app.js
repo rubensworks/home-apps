@@ -26,6 +26,10 @@ const MISMATCH_MS = 1100;
 // Delay so a sound starts as the card finishes turning over.
 const REVEAL_DELAY = 0.2;
 const STORAGE_KEY = 'animal-memory';
+const FARTS = ['fart-1', 'fart-2', 'fart-3'];
+const ANIMAL_IDS = new Set(ANIMALS.map((animal) => animal.id));
+// Brings the recordings to about the loudness of the synth sounds.
+const RECORDING_GAIN = 1.25;
 const SOUND_ON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const SOUND_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
 
@@ -35,6 +39,7 @@ const els = {
   sound: $('sound'),
   newGame: $('new-game'),
   levels: $('levels'),
+  voices: $('voices'),
   moves: $('moves'),
   pairs: $('pairs'),
   time: $('time'),
@@ -48,11 +53,19 @@ const els = {
 };
 
 const saved = load();
-const settings = { level: LEVELS[saved.level] ? saved.level : 'easy', muted: Boolean(saved.muted) };
+const settings = {
+  level: LEVELS[saved.level] ? saved.level : 'easy',
+  muted: Boolean(saved.muted),
+  voice: saved.voice === 'synth' ? 'synth' : 'real',
+};
 const best = saved.best ?? {};
 
 let ctx = null;
 let master = null;
+let lastFart = '';
+const downloads = {};
+const decoding = {};
+const recordings = {};
 const game = { cards: [], open: [], moves: 0, found: 0, startedAt: 0, seconds: 0, timer: 0, mismatchTimer: 0 };
 
 // Audio
@@ -64,6 +77,7 @@ function audio() {
     master.gain.value = settings.muted ? 0 : 0.9;
     const limiter = ctx.createDynamicsCompressor();
     master.connect(limiter).connect(ctx.destination);
+    preload();
   }
   // iOS Safari: play through the speaker even with the silent switch on.
   try {
@@ -75,9 +89,46 @@ function audio() {
   return ctx;
 }
 
+// Fetching needs no AudioContext, so it can start before the first tap.
+function download(name) {
+  downloads[name] ??= fetch(`sounds/${name}.mp3`)
+    .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(response.status))))
+    .catch(() => null);
+  return downloads[name];
+}
+
+function decode(name) {
+  decoding[name] ??= download(name)
+    .then((data) => (data ? ctx.decodeAudioData(data) : null))
+    .then((buffer) => { recordings[name] = buffer; })
+    .catch(() => {});
+  return decoding[name];
+}
+
+function preload() {
+  if (settings.voice !== 'real') return;
+  [...ANIMAL_IDS, ...FARTS].forEach((name) => (ctx ? decode(name) : download(name)));
+}
+
+// Plays a recording in real mode when it has loaded, otherwise the synth version. Returns the length in seconds.
 function play(name, delay = 0) {
   const ac = audio();
-  return SOUNDS[name](ac, master, ac.currentTime + delay);
+  const when = ac.currentTime + delay;
+  if (settings.voice === 'real' && (name === 'fart' || ANIMAL_IDS.has(name))) {
+    const file = name === 'fart' ? (lastFart = pick(FARTS.filter((f) => f !== lastFart))) : name;
+    if (recordings[file]) return playBuffer(recordings[file], when);
+  }
+  return SOUNDS[name](ac, master, when);
+}
+
+function playBuffer(buffer, when) {
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+  source.buffer = buffer;
+  gain.gain.value = RECORDING_GAIN;
+  source.connect(gain).connect(master);
+  source.start(when);
+  return buffer.duration;
 }
 
 // Game
@@ -214,6 +265,9 @@ function renderControls() {
   els.levels.querySelectorAll('button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.level === settings.level));
   });
+  els.voices.querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.voice === settings.voice));
+  });
   els.sound.innerHTML = settings.muted ? SOUND_OFF : SOUND_ON;
   els.sound.setAttribute('aria-pressed', String(!settings.muted));
 }
@@ -240,6 +294,10 @@ function layout() {
 }
 
 // Helpers
+
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
 
 function shuffle(list) {
   for (let i = list.length - 1; i > 0; i--) {
@@ -289,6 +347,20 @@ els.levels.addEventListener('click', (e) => {
   persist();
   newGame();
 });
+els.voices.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-voice]');
+  if (!button || button.dataset.voice === settings.voice) return;
+  settings.voice = button.dataset.voice;
+  persist();
+  renderControls();
+  // Let the parent hear the difference right away.
+  const found = game.cards.filter((card) => card.matched).map((card) => card.animal.id);
+  const name = pick(found.length ? found : [...ANIMAL_IDS]);
+  audio();
+  preload();
+  if (settings.voice === 'real') decode(name).then(() => play(name));
+  else play(name);
+});
 els.sound.addEventListener('click', () => {
   settings.muted = !settings.muted;
   if (master) master.gain.value = settings.muted ? 0 : 0.9;
@@ -302,3 +374,4 @@ els.again.addEventListener('click', () => {
 window.addEventListener('resize', layout);
 
 newGame();
+preload();

@@ -40,8 +40,16 @@
     }
 
     h1 {
-      margin: 0 0 1rem;
+      margin: 0 0 0.5rem;
       font-size: 1.75rem;
+    }
+
+    h2 {
+      margin: 1.5rem 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     ul {
@@ -74,11 +82,43 @@
     span {
       color: var(--muted);
     }
+
+    .games {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .games .art {
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 4.2rem;
+      height: 4.2rem;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd84d, #ff8fab 50%, #7cc6fe);
+      font-size: 1.35rem;
+      color: initial;
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>Home apps</h1>
+    <h2>Games</h2>
+    <ul>
+      <li>
+        <a class="games" href="games/">
+          <span class="art" aria-hidden="true"><span>🐶</span><span>🎈</span><span>🎨</span><span>🎵</span></span>
+          <span>
+            <strong>Games for little kids</strong>
+            <span>Animal Memory, with more games for preschoolers on the way.</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <h2>Tools</h2>
     <ul>
       <li>
         <a href="voice-repeater/">
@@ -90,12 +130,6 @@
         <a href="soundboard/">
           <strong>Soundboard</strong>
           <span>Record sounds, give them a voice effect like a high Smurf voice, and play them with one tap.</span>
-        </a>
-      </li>
-      <li>
-        <a href="animal-memory/">
-          <strong>Animal Memory</strong>
-          <span>A memory game: match two animals to hear them, pick a wrong pair and hear a fart.</span>
         </a>
       </li>
     </ul>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Games</title>
+  <meta name="description" content="Simple, friendly games for little kids. No reading needed.">
+  <meta name="theme-color" content="#5b4bdb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎈%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #7d6ff0, #5b4bdb 45%, #3f2fb8);
+      color: #fff;
+    }
+
+    main {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: max(1rem, env(safe-area-inset-top)) 1rem 2rem;
+    }
+
+    .back {
+      color: rgb(255 255 255 / 0.85);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0.2rem 0 1rem;
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(12rem, 42vw), 1fr));
+      gap: clamp(0.7rem, 2.5vw, 1.1rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a.game {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      aspect-ratio: 1;
+      padding: 0.8rem;
+      border-radius: 28px;
+      background: var(--tile);
+      color: #2a2340;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
+      transition: transform 0.12s;
+    }
+
+    a.game:hover {
+      transform: translateY(-3px) rotate(-1deg);
+    }
+
+    a.game:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgb(0 0 0 / 0.22);
+    }
+
+    .emoji {
+      font-size: clamp(3rem, 13vw, 4.5rem);
+      line-height: 1;
+      filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.15));
+    }
+
+    .name {
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .about {
+      margin: 1.5rem 0 0;
+      color: rgb(255 255 255 / 0.8);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a.game {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">&larr; All apps</a>
+    <h1>Games</h1>
+    <ul>
+      <li><a class="game" href="animal-memory/" style="--tile:#ffd84d"><span class="emoji" aria-hidden="true">🐶</span><span class="name">Animal Memory</span></a></li>
+    </ul>
+    <p class="about">For grown-ups: every game talks, so no reading is needed. Turn the sound on. More games are on the way.</p>
+  </main>
+</body>
+</html>
