@@ -13,7 +13,7 @@ Small browser apps for use around the house.
 
 ## Games
 
-Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**. Most need no reading because instructions are spoken, and none of them have a way to lose.
+Games for kids of about 4, listed at **https://rubensworks.github.io/home-apps/games/**. Most need no reading because instructions are spoken, and none of them have a way to lose.
 
 | Game | Description |
 | --- | --- |
@@ -24,6 +24,8 @@ Games for kids of about 4 (more on the way), listed at **https://rubensworks.git
 | [Color Sort](https://rubensworks.github.io/home-apps/games/color-sort/) | Sort toys into the basket of the same color. |
 | [Shape Sorter](https://rubensworks.github.io/home-apps/games/shape-sorter/) | Drag shapes into their matching holes. |
 | [Shadow Match](https://rubensworks.github.io/home-apps/games/shadow-match/) | Drag each picture onto its shadow. |
+| [Count With Me](https://rubensworks.github.io/home-apps/games/count-with-me/) | Count the objects together and pick the right number. |
+| [Copy the Colors](https://rubensworks.github.io/home-apps/games/copy-the-colors/) | Watch a sequence of colored pads and play it back. |
 | [Rainbow Xylophone](https://rubensworks.github.io/home-apps/games/xylophone/) | Play a rainbow xylophone freely or follow along with simple songs. |
 | [Finger Paint](https://rubensworks.github.io/home-apps/games/finger-paint/) | Paint with fingers, a rainbow brush and stamps. The drawing is kept between visits. |
 

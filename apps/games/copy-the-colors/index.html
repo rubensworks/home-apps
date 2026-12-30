@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copy the Colors</title>
+  <meta name="description" content="Watch the colors light up and sing, then tap them in the same order.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔴%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/kit.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <main class="kit-stage" data-mode="watch">
+    <div class="top">
+      <div class="status" aria-live="polite">
+        <span class="status-icon" aria-hidden="true">👀</span>
+        <span class="status-text">Watch</span>
+      </div>
+      <div class="best" aria-label="Best">
+        <span aria-hidden="true">🏆</span>
+        <span class="best-value">0</span>
+      </div>
+    </div>
+    <div class="board-wrap">
+      <div class="board">
+        <div class="hub" aria-hidden="true">👀</div>
+      </div>
+    </div>
+    <div class="progress" role="img" aria-label="Colors to copy"></div>
+  </main>
+</body>
+</html>
