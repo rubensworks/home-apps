@@ -21,6 +21,8 @@ Games for kids of about 4 (more on the way), listed at **https://rubensworks.git
 | [Balloon Pop](https://rubensworks.github.io/home-apps/games/balloon-pop/) | Pop floating balloons; each pop plays a note and sometimes drops a surprise. |
 | [Peekaboo Garden](https://rubensworks.github.io/home-apps/games/peekaboo-garden/) | Tap the animals that peek out of their holes. |
 | [Feed the Animals](https://rubensworks.github.io/home-apps/games/feed-the-animals/) | Drag the right food to each hungry animal. |
+| [Color Sort](https://rubensworks.github.io/home-apps/games/color-sort/) | Sort toys into the basket of the same color. |
+| [Shape Sorter](https://rubensworks.github.io/home-apps/games/shape-sorter/) | Drag shapes into their matching holes. |
 | [Shadow Match](https://rubensworks.github.io/home-apps/games/shadow-match/) | Drag each picture onto its shadow. |
 | [Rainbow Xylophone](https://rubensworks.github.io/home-apps/games/xylophone/) | Play a rainbow xylophone freely or follow along with simple songs. |
 | [Finger Paint](https://rubensworks.github.io/home-apps/games/finger-paint/) | Paint with fingers, a rainbow brush and stamps. The drawing is kept between visits. |

@@ -1,0 +1,134 @@
+:root {
+  --bg: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 24px, transparent 24px 48px), linear-gradient(#94d4ff, #d4efff);
+  --accent: #ff7a1a;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.arena {
+  position: relative;
+  height: 100%;
+}
+
+/* Wooden board */
+
+.board {
+  --screw: radial-gradient(circle, #b9783c 0 4px, #f6cc95 5px 6px, transparent 7px);
+  --inset: calc(var(--s) * 0.17 - 10px);
+  position: absolute;
+  border-radius: calc(var(--s) * 0.32);
+  background:
+    var(--screw) var(--inset) var(--inset) / 20px 20px no-repeat,
+    var(--screw) calc(100% - var(--inset)) var(--inset) / 20px 20px no-repeat,
+    var(--screw) var(--inset) calc(100% - var(--inset)) / 20px 20px no-repeat,
+    var(--screw) calc(100% - var(--inset)) calc(100% - var(--inset)) / 20px 20px no-repeat,
+    repeating-linear-gradient(4deg, rgb(130 70 25 / 0.1) 0 2px, transparent 2px 15px),
+    repeating-linear-gradient(-3deg, rgb(255 255 255 / 0.07) 0 7px, transparent 7px 31px),
+    linear-gradient(160deg, #eab676, #d08d4c);
+  box-shadow:
+    inset 0 4px 0 rgb(255 255 255 / 0.35),
+    inset 0 -5px 0 rgb(90 45 10 / 0.15),
+    0 12px 0 #95592a,
+    0 22px 26px rgb(40 60 90 / 0.3);
+}
+
+.holes {
+  --gap: calc(var(--s) * 0.32);
+  --pad: calc(var(--s) * 0.38);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  justify-content: center;
+  width: calc(var(--cols) * var(--s) + (var(--cols) - 1) * var(--gap) + 2 * var(--pad) + 1px);
+  padding: var(--pad);
+}
+
+.hole {
+  position: relative;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 22%;
+}
+
+.hole > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hole.kit-over {
+  outline: 5px dashed #fff;
+  outline-offset: 6px;
+}
+
+.hole.hint:not(.filled) {
+  animation: hint 0.45s ease-in-out 4 alternate;
+}
+
+@keyframes hint {
+  to {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px #fff6c2);
+  }
+}
+
+/* Pieces */
+
+.piece {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+}
+
+.piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 6px rgb(30 50 80 / 0.28));
+  transform: rotate(var(--rot));
+  animation: piece-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay) both;
+}
+
+.piece.kit-dragging svg {
+  filter: none;
+}
+
+@keyframes piece-in {
+  from {
+    transform: scale(0) rotate(var(--rot));
+  }
+}
+
+.piece.placed {
+  inset: 0;
+  pointer-events: none;
+}
+
+.piece.placed svg {
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+.piece.placed .side {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece svg,
+  .hole.hint:not(.filled) {
+    animation: none;
+  }
+
+  .hole.hint:not(.filled) {
+    filter: drop-shadow(0 0 10px #fff6c2);
+  }
+}

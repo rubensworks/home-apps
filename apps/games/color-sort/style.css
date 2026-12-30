@@ -1,0 +1,183 @@
+:root {
+  --bg: radial-gradient(circle, rgb(255 255 255 / 0.45) 0 3px, transparent 4px) 0 0 / 30px 30px, linear-gradient(#a7e1d8, #d3f2ea);
+  --accent: #ff8a1f;
+  --wicker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%238f5424'/%3E%3Cg fill='%23dba263'%3E%3Crect x='1' y='1' width='12' height='5.6' rx='2.8'/%3E%3Crect x='1' y='7.4' width='12' height='5.6' rx='2.8'/%3E%3Crect x='15' y='15' width='12' height='5.6' rx='2.8'/%3E%3Crect x='15' y='21.4' width='12' height='5.6' rx='2.8'/%3E%3C/g%3E%3Cg fill='%23c68645'%3E%3Crect x='15' y='1' width='5.6' height='12' rx='2.8'/%3E%3Crect x='21.4' y='1' width='5.6' height='12' rx='2.8'/%3E%3Crect x='1' y='15' width='5.6' height='12' rx='2.8'/%3E%3Crect x='7.4' y='15' width='5.6' height='12' rx='2.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.sort {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.4vh, 22px);
+}
+
+/* Play rug */
+
+.rug {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle, rgb(255 176 92 / 0.22) 0 4px, transparent 5px) 0 0 / 36px 36px,
+    #fffaf0;
+  box-shadow: 0 6px 0 rgb(120 80 40 / 0.12), inset 0 0 0 9px #ffe9c7;
+  outline: 3px dashed #f2bf86;
+  outline-offset: -15px;
+}
+
+.toy {
+  position: absolute;
+  width: var(--toy, 90px);
+  aspect-ratio: 1;
+}
+
+.toy svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 0 rgb(0 0 0 / 0.13));
+  transform: rotate(var(--tilt));
+  animation: toy-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay) both;
+}
+
+.toy.kit-dragging svg {
+  filter: none;
+}
+
+@keyframes toy-in {
+  from {
+    transform: scale(0) rotate(var(--tilt));
+  }
+}
+
+/* Baskets */
+
+.baskets {
+  display: flex;
+  flex: none;
+  gap: clamp(8px, 2.6vw, 30px);
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 -0.9rem calc(-1 * max(0.9rem, env(safe-area-inset-bottom)));
+  padding: 6px 0.9rem max(0.9rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent 40%, #d9a467 40%, #f2d6a8 calc(40% + 5px), #e6bf87);
+}
+
+.baskets.two-rows {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  background: linear-gradient(transparent 22%, #d9a467 22%, #f2d6a8 calc(22% + 5px), #e6bf87);
+}
+
+.two-rows .basket {
+  flex-basis: calc((100% - 2 * clamp(8px, 2.6vw, 30px)) / 3 - 1px);
+}
+
+.basket {
+  position: relative;
+  flex: 0 1 190px;
+  min-width: 0;
+  aspect-ratio: 1 / 0.88;
+  max-height: clamp(96px, 20vh, 168px);
+  transition: transform 0.15s ease;
+}
+
+.basket.kit-over {
+  outline: none;
+  transform: translateY(-8px) scale(1.07);
+}
+
+.basket-art {
+  position: absolute;
+  inset: 0;
+}
+
+.basket-art::before {
+  content: "";
+  position: absolute;
+  right: 6%;
+  bottom: -5%;
+  left: 6%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgb(90 50 20 / 0.22);
+}
+
+.basket-back {
+  position: absolute;
+  top: 16%;
+  right: 2%;
+  left: 2%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 75%, #3f220c 0 45%, #6b3d17 75%);
+  box-shadow: inset 0 0 0 4px #b97a3e;
+}
+
+.basket-load {
+  position: absolute;
+  right: 6%;
+  bottom: 57%;
+  left: 6%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.toy.in {
+  position: relative;
+  flex: none;
+  width: 48%;
+  margin: 0 -5.5%;
+  pointer-events: none;
+}
+
+.toy.in svg {
+  animation: none;
+}
+
+.basket-front {
+  position: absolute;
+  inset: 30% 0 0;
+  clip-path: polygon(0 0, 100% 0, 93% 84%, 89% 95%, 83% 100%, 17% 100%, 11% 95%, 7% 84%);
+  background:
+    linear-gradient(90deg, rgb(60 30 5 / 0.35), transparent 22%, transparent 70%, rgb(60 30 5 / 0.3)),
+    linear-gradient(rgb(60 30 5 / 0.25), transparent 18%),
+    var(--wicker) 0 0 / 24px 24px;
+}
+
+.basket-band {
+  position: absolute;
+  top: 30%;
+  right: 0;
+  left: 0;
+  height: 36%;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 20%, transparent 72%, rgb(0 0 0 / 0.2)),
+    var(--c);
+  box-shadow: inset 0 4px 0 rgb(255 255 255 / 0.4), inset 0 -4px 0 var(--c-dark);
+}
+
+.basket-rim {
+  position: absolute;
+  top: 25%;
+  right: -2%;
+  left: -2%;
+  height: 12%;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 7px, rgb(80 40 10 / 0.28) 7px 9px),
+    linear-gradient(#e2aa6b, #a7682e);
+  box-shadow: 0 3px 0 rgb(60 30 5 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy svg {
+    animation: none;
+  }
+
+  .basket {
+    transition: none;
+  }
+}
