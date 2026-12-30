@@ -1,0 +1,209 @@
+:root {
+  --bg: linear-gradient(160deg, #b9a7ff, #ffc2e2);
+  --accent: #8b5cf6;
+}
+
+.kit-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+/* Shadow board */
+
+.board {
+  position: relative;
+  padding: 10px;
+  border: 6px solid #fff;
+  border-radius: 34px;
+  background-color: #fff7ea;
+  background-image: radial-gradient(rgb(139 92 246 / 0.12) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+  box-shadow: 0 8px 0 rgb(80 40 140 / 0.15);
+}
+
+.shadow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(139 92 246 / 0.1) 0 60%, transparent 70%);
+  transition: left 0.3s, top 0.3s;
+}
+
+.shadow .pic {
+  filter: brightness(0);
+  opacity: 0.72;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+.shadow.kit-over {
+  outline: 5px dashed var(--accent);
+  outline-offset: 0;
+  background: rgb(139 92 246 / 0.16);
+}
+
+.shadow.matched .pic {
+  filter: none;
+  opacity: 1;
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.shadow.matched {
+  background: radial-gradient(circle, rgb(255 214 64 / 0.45) 0 55%, transparent 70%);
+}
+
+.shadow.matched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 6px solid #ffd23f;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: ring 0.7s ease-out;
+}
+
+.shadow.wiggle {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+.shadow.nope {
+  animation: nope 0.5s ease-in-out;
+}
+
+.shadow.party {
+  animation: party 0.5s ease-in-out 4 alternate;
+}
+
+/* Colored pictures */
+
+.toys {
+  position: relative;
+  padding: 6px;
+  border: 4px dashed rgb(255 255 255 / 0.7);
+  border-radius: 34px;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.toy {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  transition: left 0.3s, top 0.3s;
+}
+
+.toy .pic {
+  filter: drop-shadow(0 5px 0 rgb(80 40 140 / 0.2));
+}
+
+.toy.wiggle {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+.pic {
+  font-size: calc(var(--size) * 0.78);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ghost {
+  position: fixed;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: calc(var(--size) * 0.3);
+  line-height: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: spark 0.8s ease-out forwards;
+}
+
+/* Animations use scale, rotate and translate so they never fight the drag transform. */
+
+@keyframes pop {
+  from {
+    scale: 0.2;
+  }
+
+  60% {
+    scale: 1.15;
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    rotate: -12deg;
+  }
+
+  75% {
+    rotate: 12deg;
+  }
+}
+
+@keyframes nope {
+  20%,
+  60% {
+    translate: -8px 0;
+  }
+
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+
+@keyframes party {
+  to {
+    translate: 0 -10%;
+    scale: 1.08;
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@keyframes spark {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.2;
+    translate: calc(-50% + var(--dx)) calc(-50% + var(--dy));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy,
+  .shadow.party,
+  .shadow.matched::after {
+    animation: none;
+  }
+}

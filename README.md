@@ -13,12 +13,15 @@ Small browser apps for use around the house.
 
 ## Games
 
-Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**. They need no reading: instructions are spoken, and there is no losing.
+Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**. Most need no reading because instructions are spoken, and none of them have a way to lose.
 
 | Game | Description |
 | --- | --- |
 | [Animal Memory](https://rubensworks.github.io/home-apps/games/animal-memory/) | A memory game with animal cards: a matching pair plays the animal's sound, a wrong pair plays a fart. Real recorded sounds or the original synthesized ones. |
 | [Balloon Pop](https://rubensworks.github.io/home-apps/games/balloon-pop/) | Pop floating balloons; each pop plays a note and sometimes drops a surprise. |
+| [Peekaboo Garden](https://rubensworks.github.io/home-apps/games/peekaboo-garden/) | Tap the animals that peek out of their holes. |
+| [Feed the Animals](https://rubensworks.github.io/home-apps/games/feed-the-animals/) | Drag the right food to each hungry animal. |
+| [Shadow Match](https://rubensworks.github.io/home-apps/games/shadow-match/) | Drag each picture onto its shadow. |
 
 Games share a small kit in `apps/games/shared/` (start screen, sounds, speech, confetti, drag and drop). The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
 
