@@ -9,6 +9,7 @@ Small browser apps for use around the house.
 | App | Description |
 | --- | --- |
 | [Voice Repeater](https://rubensworks.github.io/home-apps/voice-repeater/) | Record a short spoken message and replay it with a fixed pause between plays until you press stop. |
+| [Soundboard](https://rubensworks.github.io/home-apps/soundboard/) | Record sounds, give each a voice effect (such as a high-pitched Smurf voice), and play them with one tap. Sounds are saved in the browser. |
 
 ## Adding an app
 

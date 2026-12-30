@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundboard</title>
+  <meta name="description" content="Record sounds, give them a voice effect like a high Smurf voice, and play them with one tap.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23db2777'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='white'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='white' opacity='.7'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='white' opacity='.7'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <a id="back" class="back" href="../">&larr; All apps</a>
+    <header class="top">
+      <div>
+        <h1>Soundboard</h1>
+        <p class="lead">Record sounds, give them a voice effect, and play them with one tap.</p>
+      </div>
+      <button id="stop-all" class="btn" type="button" hidden>Stop all</button>
+    </header>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="board" class="board"></div>
+    <p class="footnote">
+      Sounds are saved in this browser on this device, and stay after you close it.
+      Clearing the browser's site data removes them.
+    </p>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="sheet">
+      <h2 id="editor-title">New sound</h2>
+      <div class="row">
+        <button id="record" class="btn record" type="button">
+          <span class="dot" aria-hidden="true"></span><span id="record-label">Record</span>
+        </button>
+        <button id="pick-file" class="btn subtle" type="button">Use an audio file</button>
+        <input id="file" type="file" accept="audio/*" hidden>
+        <span id="rec-time" class="mono" hidden></span>
+      </div>
+      <p id="clip-status" class="muted"></p>
+
+      <label class="field-label" for="name">Name</label>
+      <input id="name" class="text" type="text" maxlength="40" autocomplete="off">
+
+      <span id="voice-label" class="field-label">Voice</span>
+      <div id="presets" class="chips" role="group" aria-labelledby="voice-label"></div>
+
+      <label class="field-label" for="pitch">Pitch <output id="pitch-out" for="pitch"></output></label>
+      <input id="pitch" type="range" min="-12" max="12" step="1" value="0">
+      <label class="check"><input id="tape" type="checkbox"> Speed it up too, like a fast-forwarded tape</label>
+
+      <span id="color-label" class="field-label">Color</span>
+      <div id="swatches" class="swatches" role="group" aria-labelledby="color-label"></div>
+
+      <p id="editor-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="preview" class="btn" type="button">Preview</button>
+        <button id="delete" class="btn subtle" type="button">Delete</button>
+        <span class="spacer"></span>
+        <button id="cancel" class="btn" type="button">Cancel</button>
+        <button id="save" class="btn primary" type="button">Save</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
