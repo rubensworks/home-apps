@@ -1,1 +1,31 @@
 # home-apps
+
+Small browser apps for use around the house.
+
+**Live site: https://rubensworks.github.io/home-apps/**
+
+## Apps
+
+| App | Description |
+| --- | --- |
+| [Voice Repeater](https://rubensworks.github.io/home-apps/voice-repeater/) | Record a short spoken message and replay it with a fixed pause between plays until you press stop. |
+
+## Adding an app
+
+Each app is a folder of static files under `apps/`, with no build step. To add one:
+
+1. Create `apps/<app-name>/index.html` (plus any scripts and styles next to it).
+2. Link it from `apps/index.html` and from the table above.
+
+## Deployment
+
+Every push to `master` publishes the `apps/` folder to GitHub Pages through `.github/workflows/pages.yml`.
+This needs a one-time setting: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+
+## Running locally
+
+```sh
+python3 -m http.server --directory apps 8000
+```
+
+Then open http://localhost:8000/. Browsers allow microphone access on `localhost` and on HTTPS sites only.
