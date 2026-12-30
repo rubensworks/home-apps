@@ -408,3 +408,40 @@
     opacity: 0;
   }
 }
+
+/* Phone held sideways: progress, animal and food side by side so each gets the full height. */
+@media (orientation: landscape) and (max-height: 430px) {
+  .kit-stage {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .fed {
+    --slot: min(calc((100cqh - 30px) / 6), 52px);
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fed li {
+    border-width: 2px;
+  }
+
+  .animal {
+    --size: min(72cqh, 74cqw);
+  }
+
+  .tray {
+    --plate: min(calc((100cqh - 34px) / 2), 140px);
+    display: grid;
+    grid-template-columns: repeat(2, var(--plate));
+    gap: 8px;
+    align-content: center;
+    padding: 8px 10px;
+  }
+
+  .plate:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
