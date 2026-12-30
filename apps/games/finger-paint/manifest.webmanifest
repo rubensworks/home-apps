@@ -1,0 +1,27 @@
+{
+  "name": "Finger Paint",
+  "short_name": "Paint",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#ffe27a",
+  "theme_color": "#ffe27a",
+  "icons": [
+    {
+      "src": "../../icons/finger-paint-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/finger-paint-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/finger-paint-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

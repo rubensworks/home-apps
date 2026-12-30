@@ -1,0 +1,27 @@
+{
+  "name": "Feed the Animals",
+  "short_name": "Feed",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#ffb44d",
+  "theme_color": "#ffb44d",
+  "icons": [
+    {
+      "src": "../../icons/feed-the-animals-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/feed-the-animals-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/feed-the-animals-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

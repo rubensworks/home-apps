@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - name: Prepare offline cache
+        run: python3 tools/offline.py apps
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

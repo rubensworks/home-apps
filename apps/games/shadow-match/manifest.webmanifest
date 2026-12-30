@@ -1,0 +1,27 @@
+{
+  "name": "Shadow Match",
+  "short_name": "Shadows",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#b9a2f5",
+  "theme_color": "#b9a2f5",
+  "icons": [
+    {
+      "src": "../../icons/shadow-match-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/shadow-match-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/shadow-match-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

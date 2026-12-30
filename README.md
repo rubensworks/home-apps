@@ -31,16 +31,26 @@ Games for kids of about 4, listed at **https://rubensworks.github.io/home-apps/g
 
 Games share a small kit in `apps/games/shared/` (start screen, sounds, speech, confetti, drag and drop). The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
 
+## Offline and home screen
+
+Every app works without internet. The first time you open any page of the site online, it saves the whole site (about 1 MB) on the device.
+
+To add an app to an iPhone home screen, open it in Safari, tap Share, then **Add to Home Screen**. Then open it once from the home screen while online: home screen apps keep their own storage, separate from Safari, so they save their own offline copy.
+
+- After a change is deployed, the new version downloads in the background the next time you open an app online, and shows up the time after that.
+- Recordings in the Voice Repeater and the Soundboard belong to where they were made: recordings made in Safari don't show up in the home screen app, and the other way around.
+
 ## Adding an app
 
 Each app is a folder of static files under `apps/`, with no build step. To add one:
 
 1. Create `apps/<app-name>/index.html` (plus any scripts and styles next to it), or `apps/games/<game-name>/` for a game.
 2. Link it from `apps/index.html` (or `apps/games/index.html` for a game) and from the tables above.
+3. For a home screen icon, add a `manifest.webmanifest`, icons in `apps/icons/` (180, 192 and 512 px PNGs) and the same `<head>` tags as the other apps, including `offline.js`. The deploy warns about pages without a manifest.
 
 ## Deployment
 
-Every push to `master` publishes the `apps/` folder to GitHub Pages through `.github/workflows/pages.yml`.
+Every push to `master` publishes the `apps/` folder to GitHub Pages through `.github/workflows/pages.yml`. Before uploading, `tools/offline.py` writes the list of files and a version into the service worker (`apps/sw.js`), so new and changed files are cached for offline use automatically.
 This needs a one-time setting: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
 ## Running locally

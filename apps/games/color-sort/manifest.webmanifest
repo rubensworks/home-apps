@@ -1,0 +1,27 @@
+{
+  "name": "Color Sort",
+  "short_name": "Color Sort",
+  "start_url": "./",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#5cc8c0",
+  "theme_color": "#5cc8c0",
+  "icons": [
+    {
+      "src": "../../icons/color-sort-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/color-sort-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../../icons/color-sort-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
