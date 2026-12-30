@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voice Repeater</title>
+  <meta name="claude:search" content="Voice Repeater records a short spoken message and plays it back again and again, with a pause you choose between plays, until you press stop. Record with the microphone or pick an audio file, set the wait in seconds or minutes, and watch a countdown to the next play. A simple card layout in blue and white, like a looping voice reminder or a repeating announcement timer.">
   <meta name="description" content="Record a short message and replay it on a timer until you press stop.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Crect x='12' y='6' width='8' height='13' rx='4' fill='white'/%3E%3Cpath d='M9 15a7 7 0 0 0 14 0M16 22v4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -11,7 +12,7 @@
 </head>
 <body>
   <main>
-    <a class="back" href="../">&larr; All apps</a>
+    <a id="back" class="back" href="../">&larr; All apps</a>
     <h1>Voice Repeater</h1>
     <p class="lead">Record a short message, then replay it on a timer until you press stop.</p>
 
@@ -21,6 +22,8 @@
         <button id="record" class="btn record" type="button">
           <span class="dot" aria-hidden="true"></span><span id="record-label">Record</span>
         </button>
+        <button id="pick-file" class="btn subtle" type="button">Use an audio file</button>
+        <input id="file" type="file" accept="audio/*" hidden>
         <span id="rec-time" class="mono" hidden></span>
       </div>
       <p id="msg-status" class="muted">No message yet.</p>
@@ -51,7 +54,7 @@
       <p class="hint">Counted from the end of one play to the start of the next.</p>
 
       <label class="check"><input id="play-now" type="checkbox" checked> Play right away when starting</label>
-      <label class="check" id="keep-awake-row"><input id="keep-awake" type="checkbox" checked> Keep the screen on while repeating</label>
+      <label class="check" id="keep-awake-row"><input id="keep-awake" type="checkbox" checked> Keep the screen on while repeating <span id="keep-awake-note" class="muted small" hidden>(not allowed here)</span></label>
 
       <label class="field-label" for="volume">Volume <output id="volume-out" for="volume">100%</output></label>
       <input id="volume" type="range" min="0" max="200" step="5" value="100">

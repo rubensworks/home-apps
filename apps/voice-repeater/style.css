@@ -136,6 +136,10 @@ select {
   color: var(--muted);
 }
 
+.btn.subtle.armed {
+  color: var(--danger);
+}
+
 .btn.primary {
   border-color: var(--accent);
   background: var(--accent);

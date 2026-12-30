@@ -1,6 +1,7 @@
 'use strict';
 
 const MAX_RECORD_SECONDS = 120;
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MIN_INTERVAL_SECONDS = 1;
 const SETTINGS_KEY = 'voice-repeater:settings';
 const DB_NAME = 'voice-repeater';
@@ -10,7 +11,10 @@ const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/
 
 const $ = (id) => document.getElementById(id);
 const els = {
+  back: $('back'),
   record: $('record'),
+  pickFile: $('pick-file'),
+  file: $('file'),
   recordLabel: $('record-label'),
   recTime: $('rec-time'),
   msgStatus: $('msg-status'),
@@ -22,6 +26,7 @@ const els = {
   playNow: $('play-now'),
   keepAwake: $('keep-awake'),
   keepAwakeRow: $('keep-awake-row'),
+  keepAwakeNote: $('keep-awake-note'),
   volume: $('volume'),
   volumeOut: $('volume-out'),
   live: $('live'),
@@ -36,6 +41,7 @@ let ctx = null;
 let gain = null;
 let buffer = null;
 let previewSource = null;
+let deleteTimer = 0;
 
 const rec = { starting: false, recorder: null, stream: null, chunks: [], startedAt: 0, timer: 0 };
 const repeat = {
@@ -116,8 +122,8 @@ async function startRecording() {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (err) {
     showError(err.name === 'NotAllowedError'
-      ? 'Microphone access was blocked. Allow it for this site in your browser settings, then try again.'
-      : `Could not access the microphone (${err.message}).`);
+      ? 'Microphone access is not allowed here. Allow it for this page and try again, or use an audio file instead.'
+      : `Could not use the microphone (${err.message}). You can use an audio file instead.`);
     return;
   } finally {
     rec.starting = false;
@@ -152,11 +158,28 @@ async function finishRecording() {
   const blob = new Blob(rec.chunks, { type: rec.recorder.mimeType });
   Object.assign(rec, { recorder: null, stream: null, chunks: [] });
   render();
+  await useMessage(blob, 'That recording could not be used. Try again and speak for at least a second.');
+}
 
+async function useFile() {
+  const file = els.file.files[0];
+  els.file.value = '';
+  if (!file) return;
+  hideError();
+  stopRepeating();
+  stopPreview();
+  if (file.size > MAX_FILE_BYTES) {
+    showError('That file is too large. Pick one under 25 MB.');
+    return;
+  }
+  await useMessage(file, 'That file could not be played. Try another audio file.');
+}
+
+async function useMessage(blob, failMessage) {
   try {
     buffer = await decode(blob);
   } catch {
-    showError('That recording could not be used. Try again and speak for at least a second.');
+    showError(failMessage);
     return;
   } finally {
     render();
@@ -187,8 +210,18 @@ function stopPreview() {
   render();
 }
 
-function deleteRecording() {
-  if (!confirm('Delete the recorded message?')) return;
+// Two taps instead of confirm(), which sandboxed frames block.
+function onDeleteClick() {
+  if (!deleteTimer) {
+    deleteTimer = setTimeout(() => {
+      deleteTimer = 0;
+      render();
+    }, 3000);
+    render();
+    return;
+  }
+  clearTimeout(deleteTimer);
+  deleteTimer = 0;
   stopPreview();
   buffer = null;
   render();
@@ -270,11 +303,13 @@ async function acquireWakeLock() {
       return;
     }
     repeat.wakeLock = lock;
+    els.keepAwakeNote.hidden = true;
     lock.addEventListener('release', () => {
       if (repeat.wakeLock === lock) repeat.wakeLock = null;
     });
   } catch {
-    // Refused, for example in battery saver mode.
+    // Refused, for example in battery saver mode or an embedding frame.
+    els.keepAwakeNote.hidden = false;
   }
 }
 
@@ -291,6 +326,7 @@ function render() {
   els.record.classList.toggle('recording', recording);
   els.recordLabel.textContent = recording ? 'Stop recording' : buffer ? 'Record again' : 'Record';
   els.recTime.hidden = !recording;
+  els.pickFile.hidden = recording;
   els.msgStatus.textContent = recording
     ? 'Recording. Speak now.'
     : buffer ? `Message ready (${buffer.duration.toFixed(1)} seconds).` : 'No message yet.';
@@ -298,6 +334,8 @@ function render() {
   els.preview.disabled = recording || !buffer || repeat.running;
   els.preview.textContent = previewSource ? 'Stop' : 'Play once';
   els.del.disabled = recording || !buffer || repeat.running;
+  els.del.textContent = deleteTimer ? 'Tap again to delete' : 'Delete';
+  els.del.classList.toggle('armed', Boolean(deleteTimer));
 
   els.toggle.disabled = !repeat.running && (recording || !buffer || !intervalSeconds());
   els.toggle.textContent = repeat.running ? 'Stop' : 'Start repeating';
@@ -364,31 +402,38 @@ function formatInterval(seconds) {
 
 // Persistence
 
+function currentSettings() {
+  return {
+    interval: els.interval.value,
+    unit: els.unit.value,
+    playNow: els.playNow.checked,
+    keepAwake: els.keepAwake.checked,
+    volume: els.volume.value,
+  };
+}
+
+function applySettings(s) {
+  if (!s?.unit) return;
+  els.interval.value = s.interval;
+  els.unit.value = s.unit;
+  els.playNow.checked = s.playNow;
+  els.keepAwake.checked = s.keepAwake;
+  els.volume.value = s.volume;
+}
+
 function saveSettings() {
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-      interval: els.interval.value,
-      unit: els.unit.value,
-      playNow: els.playNow.checked,
-      keepAwake: els.keepAwake.checked,
-      volume: els.volume.value,
-    }));
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentSettings()));
   } catch {
     // Storage unavailable; settings just won't persist.
   }
 }
 
-function loadSettings() {
+function storedSettings() {
   try {
-    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-    if (!s) return;
-    els.interval.value = s.interval;
-    els.unit.value = s.unit;
-    els.playNow.checked = s.playNow;
-    els.keepAwake.checked = s.keepAwake;
-    els.volume.value = s.volume;
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY));
   } catch {
-    // Ignore missing or corrupt settings.
+    return null;
   }
 }
 
@@ -432,12 +477,22 @@ function selectPreset(seconds) {
 }
 
 async function init() {
-  loadSettings();
+  applySettings(storedSettings());
+  // As a claude.ai artifact, the page reloads on a new version or a permission grant.
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(currentSettings);
+  hot?.ready?.((data) => {
+    applySettings(data);
+    render();
+  });
+  if (window.top !== window.self) els.back.hidden = true;
   if (!('wakeLock' in navigator)) els.keepAwakeRow.hidden = true;
 
   els.record.addEventListener('click', () => (rec.recorder ? stopRecording() : startRecording()));
+  els.pickFile.addEventListener('click', () => els.file.click());
+  els.file.addEventListener('change', useFile);
   els.preview.addEventListener('click', togglePreview);
-  els.del.addEventListener('click', deleteRecording);
+  els.del.addEventListener('click', onDeleteClick);
   els.toggle.addEventListener('click', () => (repeat.running ? stopRepeating() : startRepeating()));
   els.interval.addEventListener('input', onIntervalChanged);
   els.unit.addEventListener('change', onIntervalChanged);
