@@ -13,6 +13,13 @@
   box-sizing: border-box;
 }
 
+/* Fast taps must never zoom in; elements that drag set their own touch-action. */
+*,
+*::before,
+*::after {
+  touch-action: manipulation;
+}
+
 html,
 body {
   height: 100%;
@@ -28,8 +35,8 @@ body {
   font-size: 18px;
   line-height: 1.3;
   overscroll-behavior: none;
-  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
 }

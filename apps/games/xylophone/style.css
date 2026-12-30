@@ -19,13 +19,19 @@
 
 /* Song picker */
 
+/* A tray set apart from the bars, so taps meant for the top bar land on the bar. */
 .songs {
   display: flex;
   flex: none;
+  align-self: center;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 6px;
+  margin-bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
   isolation: isolate;
 }
 
@@ -44,10 +50,52 @@
   line-height: 1;
   cursor: pointer;
   transition: transform 0.15s ease;
+  -webkit-touch-callout: none;
 }
 
 .song:active {
   transform: translateY(3px);
+}
+
+/* Fills while a song button is held; letting go early drains it. */
+.hold {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: rotate(-90deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+
+.song.holding .hold {
+  opacity: 1;
+  transition: none;
+}
+
+.hold circle {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.2s ease-out;
+}
+
+.song.holding .hold circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--hold, 0.7s) linear;
+}
+
+.song.nudge {
+  animation: nudge 0.4s ease;
+}
+
+@keyframes nudge {
+  25% { rotate: -10deg; }
+  75% { rotate: 10deg; }
 }
 
 .song-face {
@@ -286,7 +334,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .key.next .bar,
-  .key.next .bar::after {
+  .key.next .bar::after,
+  .song.nudge {
     animation: none;
   }
 

@@ -1,5 +1,7 @@
 // Shared helpers for the kids' games: page shell, sounds, speech, confetti and drag and drop.
 
+import './no-zoom.js';
+
 const MUTE_KEY = 'games:muted';
 const VOLUME = 0.8;
 

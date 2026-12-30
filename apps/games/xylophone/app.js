@@ -42,6 +42,11 @@ const SHORTEST = 0.58;
 const NAIL_AT = 0.22;
 // Half the rail thickness, in percent of the frame.
 const RAIL_HALF = 2.5;
+// How long a song button must be held to switch songs.
+const HOLD_MS = 700;
+// A short tap this long after the last bar was played counts as deliberate and gets a spoken hint.
+const QUIET_MS = 2000;
+const HINT_EVERY_MS = 10000;
 
 // Mallet tone: [frequency ratio, volume, decay seconds]. A sine body plus a woody and a metallic overtone.
 const PARTIALS = [
@@ -66,6 +71,8 @@ let song = null;
 let step = 0;
 let roundTimer = 0;
 let knockBuffer = null;
+let lastPlayed = -Infinity;
+let lastHint = -Infinity;
 
 function parseNotes(text) {
   const order = BARS.map((bar) => bar.note);
@@ -143,9 +150,55 @@ function songButton(className, label, content, onTap) {
   button.type = 'button';
   button.className = `song ${className}`.trim();
   button.setAttribute('aria-label', label);
-  button.innerHTML = `<span class="song-face">${content}</span>`;
-  button.addEventListener('click', onTap);
+  button.innerHTML = `<span class="song-face">${content}</span>
+    <svg class="hold" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="1"/></svg>`;
+  holdToChoose(button, onTap);
   return button;
+}
+
+// Songs only change after a press and hold, so quick taps near the bars never switch the song by accident.
+function holdToChoose(button, onChoose) {
+  let timer = 0;
+  const cancel = () => {
+    clearTimeout(timer);
+    timer = 0;
+    button.classList.remove('holding');
+  };
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    if (event.button > 0 || button.getAttribute('aria-pressed') === 'true') return;
+    // Without the implicit touch capture, sliding off the button cancels the hold.
+    if (button.hasPointerCapture(event.pointerId)) button.releasePointerCapture(event.pointerId);
+    cancel();
+    button.classList.add('holding');
+    timer = setTimeout(() => {
+      cancel();
+      onChoose();
+    }, HOLD_MS);
+  });
+  button.addEventListener('pointerup', () => {
+    if (!timer) return;
+    cancel();
+    hintHold(button);
+  });
+  button.addEventListener('pointerleave', cancel);
+  button.addEventListener('pointercancel', cancel);
+  button.addEventListener('contextmenu', (event) => event.preventDefault());
+  // Enter and Space still choose right away.
+  button.addEventListener('click', (event) => {
+    if (event.detail === 0 && button.getAttribute('aria-pressed') !== 'true') onChoose();
+  });
+}
+
+function hintHold(button) {
+  button.classList.remove('nudge');
+  void button.offsetWidth;
+  button.classList.add('nudge');
+  const now = performance.now();
+  if (now - lastPlayed > QUIET_MS && now - lastHint > HINT_EVERY_MS) {
+    lastHint = now;
+    speak('Hold the button to pick a song!');
+  }
 }
 
 // Lays the bars out standing up in wide spaces and lying down in tall ones, whichever gives bigger bars.
@@ -213,6 +266,7 @@ window.addEventListener('keydown', (event) => {
 });
 
 function hit(index, point) {
+  lastPlayed = performance.now();
   mallet(BARS[index].freq);
   bounce(keys[index], point);
   if (song) followSong(index);
@@ -309,6 +363,7 @@ function restart() {
 
 buildKeys();
 buildSongButtons();
+songsNav.style.setProperty('--hold', `${HOLD_MS}ms`);
 setSong(null);
 new ResizeObserver(layout).observe(xylo);
 layout();
