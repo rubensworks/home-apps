@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Balloon Pop</title>
+  <meta name="description" content="Tap the colorful balloons as they float up to pop them and play a little tune.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎈%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/kit.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="kit-stage">
+    <div class="sky" aria-hidden="true">
+      <i class="cloud cloud-1"></i>
+      <i class="cloud cloud-2"></i>
+      <i class="cloud cloud-3"></i>
+    </div>
+    <div class="balloons" id="balloons"></div>
+    <svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 62C160 18 300 22 450 58S760 30 900 38s250 42 300 24V120H0Z" fill="#8ad86f"/>
+      <path d="M0 92c190-38 360-30 520 0s330-26 480-14 160 20 200 14v28H0Z" fill="#55c257"/>
+    </svg>
+    <div class="effects" id="effects" aria-hidden="true"></div>
+    <div class="hud">
+      <div class="counter" id="counter">
+        <span class="counter-icon" aria-hidden="true">🎈</span>
+        <span class="counter-number" id="count" aria-live="polite">0</span>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <radialGradient id="balloon-shade" cx="0.42" cy="0.36" r="0.72">
+          <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
+        </radialGradient>
+        <radialGradient id="balloon-shine" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </main>
+</body>
+</html>

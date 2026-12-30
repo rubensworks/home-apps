@@ -1,0 +1,338 @@
+:root {
+  --bg: linear-gradient(#4fb8ff 0%, #8fd6ff 50%, #d4f1ff 100%);
+  --accent: #ff4d8d;
+  --size: 110px;
+}
+
+/* Balloons fly behind the header, so let taps pass through everything but its buttons. */
+.kit-top {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.kit-top .kit-round {
+  pointer-events: auto;
+}
+
+.kit-top h1 {
+  color: #fff;
+  text-shadow: 0 2px 0 rgb(20 60 120 / 0.35);
+}
+
+.sky,
+.balloons,
+.effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sky {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.balloons {
+  z-index: 1;
+  touch-action: none;
+}
+
+.effects {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.defs {
+  position: absolute;
+}
+
+/* Clouds */
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: calc(var(--size) * 1.6);
+  height: calc(var(--size) * 0.45);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  animation: drift var(--time) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 30%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 16%;
+  width: 40%;
+  aspect-ratio: 1;
+}
+
+.cloud::after {
+  left: 44%;
+  width: 32%;
+  aspect-ratio: 1;
+}
+
+.cloud-1 {
+  top: 16%;
+  --time: 70s;
+  --delay: -20s;
+}
+
+.cloud-2 {
+  top: 42%;
+  scale: 0.7;
+  opacity: 0.8;
+  --time: 95s;
+  --delay: -70s;
+}
+
+.cloud-3 {
+  top: 66%;
+  scale: 0.85;
+  --time: 80s;
+  --delay: -45s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+/* Hills in front of the balloons, which rise from behind them. */
+
+.hills {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: clamp(56px, 12vh, 110px);
+  pointer-events: none;
+}
+
+/* Balloons */
+
+.balloon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.18);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 95%;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.balloon svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgb(20 60 120 / 0.18));
+}
+
+.balloon .body {
+  fill: currentColor;
+}
+
+.balloon .knot {
+  fill: currentColor;
+  stroke: rgb(0 0 0 / 0.18);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.balloon .string {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.balloon:focus-visible {
+  outline: none;
+}
+
+.balloon:focus-visible .body {
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+/* Score */
+
+.hud {
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.counter {
+  display: flex;
+  gap: 0.3em;
+  align-items: center;
+  padding: 0.12em 0.6em 0.12em 0.4em;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #e63978;
+  font-size: clamp(2.2rem, 8vmin, 3.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 6px 0 rgb(20 60 120 / 0.15);
+}
+
+.counter-icon {
+  font-size: 0.8em;
+}
+
+.counter-number {
+  min-width: 1.2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dots {
+  display: flex;
+  gap: clamp(4px, 1.2vmin, 8px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+}
+
+.dots i {
+  width: clamp(14px, 3.4vmin, 24px);
+  aspect-ratio: 0.85;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background: rgb(30 110 190 / 0.18);
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.06);
+  transition: background-color 0.2s, scale 0.2s;
+}
+
+.dots i.on {
+  scale: 1.15;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.15), inset 3px 3px 0 rgb(255 255 255 / 0.45);
+}
+
+/* Pop effects */
+
+.bit {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  animation: fly 0.7s cubic-bezier(0.15, 0.7, 0.35, 1) forwards;
+}
+
+.bit.square {
+  border-radius: 3px;
+}
+
+@keyframes fly {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.ring {
+  position: absolute;
+  width: calc(var(--size) * 0.9);
+  aspect-ratio: 1;
+  margin: calc(var(--size) * -0.45) 0 0 calc(var(--size) * -0.45);
+  border: 6px solid #fff;
+  border-radius: 50%;
+  animation: ring 0.35s ease-out forwards;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.surprise {
+  position: absolute;
+  font-size: calc(var(--size) * 0.55);
+  line-height: 1;
+  translate: -50% -50%;
+  animation: tumble 1.8s ease-in forwards;
+}
+
+@keyframes tumble {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+
+  15% {
+    transform: translateY(-30%) scale(1.25);
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(calc(var(--size) * 2)) rotate(var(--spin)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none;
+    transform: translateX(calc(var(--n, 1) * 30vw));
+  }
+
+  .cloud-1 {
+    --n: 0.2;
+  }
+
+  .cloud-2 {
+    --n: 2;
+  }
+
+  .cloud-3 {
+    --n: 1.2;
+  }
+
+  .ring {
+    display: none;
+  }
+}

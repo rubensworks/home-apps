@@ -13,13 +13,14 @@ Small browser apps for use around the house.
 
 ## Games
 
-Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**.
+Games for kids of about 4 (more on the way), listed at **https://rubensworks.github.io/home-apps/games/**. They need no reading: instructions are spoken, and there is no losing.
 
 | Game | Description |
 | --- | --- |
 | [Animal Memory](https://rubensworks.github.io/home-apps/games/animal-memory/) | A memory game with animal cards: a matching pair plays the animal's sound, a wrong pair plays a fart. Real recorded sounds or the original synthesized ones. |
+| [Balloon Pop](https://rubensworks.github.io/home-apps/games/balloon-pop/) | Pop floating balloons; each pop plays a note and sometimes drops a surprise. |
 
-The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
+Games share a small kit in `apps/games/shared/` (start screen, sounds, speech, confetti, drag and drop). The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
 
 ## Adding an app
 
