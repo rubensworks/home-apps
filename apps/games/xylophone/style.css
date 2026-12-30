@@ -1,0 +1,296 @@
+:root {
+  --bg: radial-gradient(circle at 15% 12%, rgb(255 255 255 / 0.7) 0 10%, transparent 11%),
+    radial-gradient(circle at 88% 22%, rgb(255 255 255 / 0.55) 0 7%, transparent 8%),
+    linear-gradient(180deg, #ffe8f4 0%, #e9e2ff 50%, #d2eeff 100%);
+  --accent: #8b5cf6;
+  --song: clamp(52px, min(calc((100vw - 76px) / 5), 11vh), 84px);
+}
+
+/* Room for the whole title next to the restart button on small phones. */
+.kit-top h1 {
+  font-size: clamp(1rem, 4.2vw, 1.9rem);
+}
+
+.kit-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Song picker */
+
+.songs {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  isolation: isolate;
+}
+
+.song {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--song);
+  height: var(--song);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 0 rgb(80 50 140 / 0.18);
+  font-size: calc(var(--song) * 0.52);
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.song:active {
+  transform: translateY(3px);
+}
+
+.song-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.song.free {
+  margin-right: 6px;
+}
+
+.song[aria-pressed="true"] {
+  transform: scale(1.08);
+}
+
+/* The ring around the chosen song fills up as the song goes along. */
+.song[aria-pressed="true"]::before {
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(#ff5fa2 calc(var(--progress, 0) * 1turn), rgb(139 92 246 / 0.35) 0);
+  content: "";
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+}
+
+.song.free[aria-pressed="true"]::before {
+  background: var(--accent);
+}
+
+.mini {
+  display: flex;
+  gap: 6%;
+  align-items: center;
+  justify-content: center;
+  width: 64%;
+  height: 64%;
+}
+
+.mini i {
+  width: 12%;
+  border-radius: 99px;
+  background: var(--c);
+}
+
+.mini i:nth-child(1) { --c: #ff4b4b; height: 100%; }
+.mini i:nth-child(2) { --c: #ff9124; height: 90%; }
+.mini i:nth-child(3) { --c: #ffd426; height: 80%; }
+.mini i:nth-child(4) { --c: #4cc94f; height: 70%; }
+.mini i:nth-child(5) { --c: #2f86ff; height: 60%; }
+.mini i:nth-child(6) { --c: #c252f0; height: 50%; }
+
+/* Xylophone */
+
+.xylo {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  touch-action: none;
+}
+
+.frame {
+  position: relative;
+}
+
+.rails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 rgb(110 60 20 / 0.25));
+}
+
+.rail {
+  stroke: #8d5424;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.keys {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.key {
+  display: flex;
+  flex: 1;
+  align-self: center;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bar {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(var(--shine),
+    color-mix(in srgb, var(--c), black 18%) 0%,
+    var(--c) 22%,
+    color-mix(in srgb, var(--c), white 38%) 46%,
+    var(--c) 72%,
+    color-mix(in srgb, var(--c), black 22%) 100%);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c), black 38%), 0 12px 16px rgb(60 30 90 / 0.22);
+}
+
+.nail {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff 0 18%, #d5d8e2 40%, #8e93a4 100%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  transform: translate(-50%, -50%);
+}
+
+/* Bars standing up, longest on the left. */
+.xylo[data-layout="columns"] .key {
+  height: calc(var(--len) * 100%);
+}
+
+.xylo[data-layout="columns"] .bar {
+  --shine: 90deg;
+  width: 76%;
+  height: 100%;
+}
+
+.xylo[data-layout="columns"] .nail {
+  left: 50%;
+  width: 20%;
+}
+
+.xylo[data-layout="columns"] .nail:first-child {
+  top: 22%;
+}
+
+.xylo[data-layout="columns"] .nail:last-child {
+  top: 78%;
+}
+
+/* Bars lying down, longest at the top. */
+.xylo[data-layout="rows"] .keys {
+  flex-direction: column;
+}
+
+.xylo[data-layout="rows"] .key {
+  width: calc(var(--len) * 100%);
+}
+
+.xylo[data-layout="rows"] .bar {
+  --shine: 180deg;
+  width: 100%;
+  height: 80%;
+}
+
+.xylo[data-layout="rows"] .nail {
+  top: 50%;
+  height: 24%;
+}
+
+.xylo[data-layout="rows"] .nail:first-child {
+  left: 22%;
+}
+
+.xylo[data-layout="rows"] .nail:last-child {
+  left: 78%;
+}
+
+/* The next bar to play in a song sparkles while the others fade a little. */
+.keys:has(.next) .key:not(.next) .bar::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.5);
+  content: "";
+}
+
+.key.next .bar {
+  z-index: 1;
+  animation: sparkle 0.9s ease-in-out infinite;
+}
+
+.key.next .bar::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: clamp(24px, 5.5vmin, 44px);
+  content: "✨";
+  filter: brightness(0) invert(1) drop-shadow(0 0 2px color-mix(in srgb, var(--c), black 50%));
+  transform: translate(-50%, -50%);
+  animation: twinkle 0.9s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--c), black 38%), 0 0 0 4px #fff, 0 0 18px 6px color-mix(in srgb, var(--c), white 30%);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--c), black 38%), 0 0 0 7px #fff, 0 0 34px 14px color-mix(in srgb, var(--c), white 20%);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(15deg);
+  }
+}
+
+.float-note {
+  position: absolute;
+  z-index: 2;
+  color: #fff;
+  font-size: clamp(28px, 6.5vmin, 48px);
+  font-weight: 900;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--c), black 45%), 0 0 8px color-mix(in srgb, var(--c), black 20%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: float-up 0.9s ease-out forwards;
+}
+
+@keyframes float-up {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), -160%) scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key.next .bar,
+  .key.next .bar::after {
+    animation: none;
+  }
+
+  .key.next .bar {
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--c), black 38%), 0 0 0 6px #fff, 0 0 28px 10px color-mix(in srgb, var(--c), white 25%);
+  }
+}

@@ -22,6 +22,8 @@ Games for kids of about 4 (more on the way), listed at **https://rubensworks.git
 | [Peekaboo Garden](https://rubensworks.github.io/home-apps/games/peekaboo-garden/) | Tap the animals that peek out of their holes. |
 | [Feed the Animals](https://rubensworks.github.io/home-apps/games/feed-the-animals/) | Drag the right food to each hungry animal. |
 | [Shadow Match](https://rubensworks.github.io/home-apps/games/shadow-match/) | Drag each picture onto its shadow. |
+| [Rainbow Xylophone](https://rubensworks.github.io/home-apps/games/xylophone/) | Play a rainbow xylophone freely or follow along with simple songs. |
+| [Finger Paint](https://rubensworks.github.io/home-apps/games/finger-paint/) | Paint with fingers, a rainbow brush and stamps. The drawing is kept between visits. |
 
 Games share a small kit in `apps/games/shared/` (start screen, sounds, speech, confetti, drag and drop). The real animal sounds are CC0 recordings from Freesound; see `apps/games/animal-memory/sounds/CREDITS.md`.
 
