@@ -25,6 +25,7 @@ Games for kids of about 4, listed at **https://rubensworks.github.io/home-apps/g
 | [Shape Sorter](https://rubensworks.github.io/home-apps/games/shape-sorter/) | Drag shapes into their matching holes. |
 | [Shadow Match](https://rubensworks.github.io/home-apps/games/shadow-match/) | Drag each picture onto its shadow. |
 | [Count With Me](https://rubensworks.github.io/home-apps/games/count-with-me/) | Count the objects together and pick the right number. |
+| [Plus and Minus](https://rubensworks.github.io/home-apps/games/plus-minus/) | Add and take away with small numbers, always with objects to count. Starts with adding within 5 and works up to 10. |
 | [Copy the Colors](https://rubensworks.github.io/home-apps/games/copy-the-colors/) | Watch a sequence of colored pads and play it back. |
 | [Rainbow Xylophone](https://rubensworks.github.io/home-apps/games/xylophone/) | Play a rainbow xylophone freely or follow along with simple songs. Songs change only when their button is held, so quick taps never switch them by accident. |
 | [Finger Paint](https://rubensworks.github.io/home-apps/games/finger-paint/) | Paint with fingers, a rainbow brush and stamps. The drawing is kept between visits. |

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Plus and Minus</title>
+  <meta name="description" content="Watch apples roll in and birds fly away, then count to add and take away small numbers.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧮%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/kit.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../icons/plus-minus-180.png">
+  <meta name="apple-mobile-web-app-title" content="Plus Minus">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script src="../../offline.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <main class="kit-stage">
+    <div class="stars" role="img" aria-label="Stars collected">
+      <svg class="star"><use href="#star"/></svg>
+      <svg class="star"><use href="#star"/></svg>
+      <svg class="star"><use href="#star"/></svg>
+      <svg class="star"><use href="#star"/></svg>
+      <svg class="star"><use href="#star"/></svg>
+    </div>
+    <div class="board">
+      <div class="slate">
+        <div class="sum">
+          <span class="tok num first"></span>
+          <span class="tok op"></span>
+          <span class="tok num second"></span>
+          <span class="tok op">=</span>
+          <button class="tok slot" type="button" aria-label="Hear the question again">?</button>
+        </div>
+      </div>
+    </div>
+    <div class="answers"></div>
+  </main>
+</body>
+</html>
